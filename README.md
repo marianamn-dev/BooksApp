@@ -41,10 +41,13 @@ npm ci
 src/
 ├── App.tsx                           # Application entry point
 ├── api/
-│ ├── apiCalls/                       # API endpoint definitions
-│ └── apiFetchData/                   # Data fetching hooks
+│ ├── books.ts                        # Book API hooks
+│ ├── book.ts                         # Book details API hook
+│ └── index.ts                        # API exports
 ├── components/                       # Shared UI components
 ├── enums/                            # Enum definitions
+├── hooks/
+│ └── apiFetchData/                   # Data fetching hook
 ├── navigation/
 │ └── RootNavigator.tsx               # Navigation stack configuration
 ├── screens/

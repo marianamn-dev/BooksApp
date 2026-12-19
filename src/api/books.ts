@@ -1,9 +1,9 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
-import {useFetchDataApi} from '../apiFetchData';
-import {BookSearchResponse} from '../../types';
-import {Book} from '../../types';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useFetchDataApi } from "../hooks/apiFetchData";
+import { BookSearchResponse } from "../types";
+import { Book } from "../types";
 
-const BASE_URL = 'http://openlibrary.org/search.json';
+const BASE_URL = "http://openlibrary.org/search.json";
 const DEFAULT_LIMIT = 50;
 
 export const useSearchBooks = () => {
@@ -16,7 +16,7 @@ export const useSearchBooks = () => {
   } = useFetchDataApi<BookSearchResponse>();
   const [books, setBooks] = useState<Book[]>([]);
   const pageRef = useRef(1);
-  const queryRef = useRef('');
+  const queryRef = useRef("");
   const hasMoreRef = useRef(true);
 
   const searchBooks = useCallback(
@@ -25,7 +25,7 @@ export const useSearchBooks = () => {
         resetFetch();
         setBooks([]);
         pageRef.current = 1;
-        queryRef.current = '';
+        queryRef.current = "";
         hasMoreRef.current = true;
         return;
       }
@@ -34,10 +34,12 @@ export const useSearchBooks = () => {
       pageRef.current = 1;
       hasMoreRef.current = true;
       setBooks([]);
-      const url = `${BASE_URL}?q=${encodeURIComponent(query)}&page=1&limit=${DEFAULT_LIMIT}&sort=title`;
+      const url = `${BASE_URL}?q=${encodeURIComponent(
+        query,
+      )}&page=1&limit=${DEFAULT_LIMIT}&sort=title`;
 
       fetchData(url, {
-        headers: {Accept: 'application/json'},
+        headers: { Accept: "application/json" },
       });
     },
     [fetchData, resetFetch],
@@ -50,10 +52,12 @@ export const useSearchBooks = () => {
 
     const nextPage = pageRef.current + 1;
     pageRef.current = nextPage;
-    const url = `${BASE_URL}?q=${encodeURIComponent(queryRef.current)}&page=${nextPage}&limit=${DEFAULT_LIMIT}&sort=title`;
+    const url = `${BASE_URL}?q=${encodeURIComponent(
+      queryRef.current,
+    )}&page=${nextPage}&limit=${DEFAULT_LIMIT}&sort=title`;
 
     fetchData(url, {
-      headers: {Accept: 'application/json'},
+      headers: { Accept: "application/json" },
     });
   }, [fetchData, loading]);
 
@@ -62,7 +66,7 @@ export const useSearchBooks = () => {
       if (pageRef.current === 1) {
         setBooks(data.docs);
       } else {
-        setBooks(prev => [...prev, ...data.docs]);
+        setBooks((prev) => [...prev, ...data.docs]);
       }
 
       const totalLoaded =
@@ -75,7 +79,7 @@ export const useSearchBooks = () => {
     resetFetch();
     setBooks([]);
     pageRef.current = 1;
-    queryRef.current = '';
+    queryRef.current = "";
     hasMoreRef.current = true;
   }, [resetFetch]);
 

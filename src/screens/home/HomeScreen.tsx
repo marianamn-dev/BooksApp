@@ -1,13 +1,13 @@
-import React, { useCallback } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useSearchBooks } from '../../api/apiCalls';
-import { Book, RootStackParamList } from '../../types';
-import { Loader } from '../../components';
-import { colors, typography } from '../../styles';
-import { BooksList, SearchContainer } from './components';
+import React, { useCallback } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { useSearchBooks } from "../../api";
+import { Book, RootStackParamList } from "../../types";
+import { Loader } from "../../components";
+import { colors, typography } from "../../styles";
+import { BooksList, SearchContainer } from "./components";
 
 const styles = StyleSheet.create({
   container: {
@@ -18,18 +18,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 16,
     paddingBottom: 4,
-    alignItems: 'center',
+    alignItems: "center",
   },
   headerTitle: {
     ...typography.h1,
-    textAlign: 'center',
+    textAlign: "center",
     color: colors.darkNavy,
   },
   headerSubtitle: {
     ...typography.caption,
     color: colors.warmMid,
     marginTop: 4,
-    textAlign: 'center',
+    textAlign: "center",
   },
   error: {
     color: colors.error,
@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
 
 type HomeScreenNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
-  'Home'
+  "Home"
 >;
 
 export const HomeScreen = (): React.JSX.Element => {
@@ -57,7 +57,7 @@ export const HomeScreen = (): React.JSX.Element => {
 
   const navigateToDetailsPage = useCallback(
     (book: Book) => {
-      navigation.navigate('BookDetails', { book });
+      navigation.navigate("BookDetails", { book });
     },
     [navigation],
   );

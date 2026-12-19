@@ -1,10 +1,11 @@
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { RouteProp, useRoute } from '@react-navigation/native';
-import { RootStackParamList } from '../../types';
-import { colors } from '../../styles';
+import React, { useEffect } from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { RouteProp, useRoute } from "@react-navigation/native";
+import { RootStackParamList } from "../../types";
+import { colors } from "../../styles";
+import { useGetBookDetails } from "../../api";
 
-type BookDetailsRouteProp = RouteProp<RootStackParamList, 'BookDetails'>;
+type BookDetailsRouteProp = RouteProp<RootStackParamList, "BookDetails">;
 
 const styles = StyleSheet.create({
   container: {
@@ -12,8 +13,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   content: {
-    padding: 20,
-    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+    paddingTop: 20,
+    alignItems: "center",
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "700",
+    marginBottom: 12,
+    color: colors.darkNavy,
+    textTransform: "uppercase",
+    textAlign: "center",
   },
   cover: {
     width: 200,
@@ -21,19 +32,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 16,
     backgroundColor: colors.placeholder,
-    resizeMode: 'contain',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    marginBottom: 12,
-    color: colors.darkNavy,
-    textTransform: 'uppercase',
-    textAlign: 'center',
+    resizeMode: "contain",
   },
   label: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.darkBrown,
     marginTop: 12,
   },
@@ -43,7 +46,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   card: {
-    width: '100%',
+    width: "100%",
     backgroundColor: colors.white,
     borderRadius: 12,
     padding: 20,
@@ -58,9 +61,19 @@ const styles = StyleSheet.create({
 export const BookDetailsScreen = (): React.JSX.Element => {
   const { params } = useRoute<BookDetailsRouteProp>();
   const { book } = params;
+  const { getBookDetails } = useGetBookDetails();
+
+  useEffect(() => {
+    getBookDetails(book.key);
+  }, [book.key, getBookDetails]);
 
   return (
-    <ScrollView testID="book-details-screen" style={styles.container}>
+    <ScrollView
+      testID="book-details-screen"
+      style={styles.container}
+      contentInsetAdjustmentBehavior="automatic"
+      automaticallyAdjustsScrollIndicatorInsets
+    >
       <View style={styles.content}>
         <Text testID="book-details-title" style={styles.title}>
           {book.title}
@@ -69,12 +82,12 @@ export const BookDetailsScreen = (): React.JSX.Element => {
         <View testID="book-details-card" style={styles.card}>
           <Text style={styles.label}>Author(s)</Text>
           <Text testID="book-details-author" style={styles.value}>
-            {book.author_name?.join(', ') ?? 'Unknown'}
+            {book.author_name?.join(", ") ?? "Unknown"}
           </Text>
 
           <Text style={styles.label}>First Published</Text>
           <Text testID="book-details-year" style={styles.value}>
-            {book.first_publish_year ?? 'Unknown'}
+            {book.first_publish_year ?? "Unknown"}
           </Text>
 
           <Text style={styles.label}>Edition Count</Text>

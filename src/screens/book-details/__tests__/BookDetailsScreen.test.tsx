@@ -1,6 +1,7 @@
 import React from 'react';
-import {render, screen} from '@testing-library/react-native';
+import {render, screen, waitFor} from '@testing-library/react-native';
 import {BookDetailsScreen} from '../BookDetailsScreen';
+import {useGetBookDetails} from '../../../api';
 
 const mockBook = {
   key: '/works/OL1',
@@ -25,9 +26,30 @@ jest.mock('@react-native-community/netinfo', () => ({
   fetch: jest.fn(() => Promise.resolve({isConnected: true})),
 }));
 
+jest.mock('../../../api', () => ({
+  useGetBookDetails: jest.fn(),
+}));
+
+const mockGetBookDetails = jest.fn();
+
+(useGetBookDetails as jest.Mock).mockReturnValue({
+  bookDetails: null,
+  loading: false,
+  error: null,
+  getBookDetails: mockGetBookDetails,
+  reset: jest.fn(),
+});
+
 describe('BookDetailsScreen', () => {
   beforeEach(() => {
+    mockGetBookDetails.mockClear();
     render(<BookDetailsScreen />);
+  });
+
+  it('fetches book details using the book key', async () => {
+    await waitFor(() => {
+      expect(mockGetBookDetails).toHaveBeenCalledWith('/works/OL1');
+    });
   });
 
   it('renders the screen container', () => {

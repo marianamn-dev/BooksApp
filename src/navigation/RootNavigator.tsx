@@ -22,7 +22,11 @@ const RootNavigator = (): React.JSX.Element => {
         <Stack.Screen
           name="BookDetails"
           component={BookDetailsScreen}
-          options={{ title: 'Book Details' }}
+          options={{
+            title: 'Book Details',
+            headerTransparent: false,
+            headerBackTitleVisible: false,
+          }}
         />
       </Stack.Navigator>
     </NavigationContainer>
