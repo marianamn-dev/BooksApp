@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useFetchDataApi } from "../hooks/apiFetchData";
+import { useFetchDataApi } from "../hooks";
 import { BookSearchResponse } from "../types";
 import { Book } from "../types";
 
@@ -18,6 +18,7 @@ export const useSearchBooks = () => {
   const pageRef = useRef(1);
   const queryRef = useRef("");
   const hasMoreRef = useRef(true);
+  const requestInFlightRef = useRef(false);
 
   const searchBooks = useCallback(
     (query: string) => {
@@ -27,12 +28,14 @@ export const useSearchBooks = () => {
         pageRef.current = 1;
         queryRef.current = "";
         hasMoreRef.current = true;
+        requestInFlightRef.current = false;
         return;
       }
 
       queryRef.current = query;
       pageRef.current = 1;
       hasMoreRef.current = true;
+      requestInFlightRef.current = true;
       setBooks([]);
       const url = `${BASE_URL}?q=${encodeURIComponent(
         query,
@@ -46,12 +49,18 @@ export const useSearchBooks = () => {
   );
 
   const loadMore = useCallback(() => {
-    if (loading || !hasMoreRef.current || !queryRef.current) {
+    if (
+      loading ||
+      requestInFlightRef.current ||
+      !hasMoreRef.current ||
+      !queryRef.current
+    ) {
       return;
     }
 
     const nextPage = pageRef.current + 1;
     pageRef.current = nextPage;
+    requestInFlightRef.current = true;
     const url = `${BASE_URL}?q=${encodeURIComponent(
       queryRef.current,
     )}&page=${nextPage}&limit=${DEFAULT_LIMIT}&sort=title`;
@@ -60,6 +69,12 @@ export const useSearchBooks = () => {
       headers: { Accept: "application/json" },
     });
   }, [fetchData, loading]);
+
+  useEffect(() => {
+    if (!loading) {
+      requestInFlightRef.current = false;
+    }
+  }, [loading]);
 
   useEffect(() => {
     if (data) {
@@ -81,6 +96,7 @@ export const useSearchBooks = () => {
     pageRef.current = 1;
     queryRef.current = "";
     hasMoreRef.current = true;
+    requestInFlightRef.current = false;
   }, [resetFetch]);
 
   return {

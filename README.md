@@ -41,28 +41,32 @@ npm ci
 src/
 ├── App.tsx                           # Application entry point
 ├── api/
-│ ├── books.ts                        # Book API hooks
-│ ├── book.ts                         # Book details API hook
-│ └── index.ts                        # API exports
+│   ├── books.ts                      # Book search API hook
+│   ├── book.ts                       # Book details API hook
+│   └── index.ts                      # API exports
 ├── components/                       # Shared UI components
+│   ├── __tests__/                    # Component tests
+│   ├── Button.tsx
+│   ├── Loader.tsx
+│   ├── NetworkAlert.tsx
+│   └── index.ts
 ├── enums/                            # Enum definitions
 ├── hooks/
-│ └── apiFetchData/                   # Data fetching hook
+│   ├── useFetchDataApi.ts            # Shared data fetching hook
+│   └── index.ts                      # Hook exports
 ├── navigation/
 │ └── RootNavigator.tsx               # Navigation stack configuration
 ├── screens/
 │ ├── book-details/
-│ │ ├── BookDetailsScreen.tsx          # Book details view
-│ │ └── __tests__/                     # Book details tests
-│ │ └── BookDetailsScreen.test.tsx
+│ │   ├── __tests__/                  # Book details tests
+│ │   └── BookDetailsScreen.tsx       # Book details view
 │ └── home/
-│ ├── HomeScreen.tsx                   # Main search screen
-│ ├── __tests__/                       # Home screen tests
-│ │ └── HomeScreen.test.tsx
-│ └── components/
-│ ├── BooksList.tsx                    # Search results list
-│ ├── SearchContainer.tsx              # Search input container
-│ └── index.ts
+│   ├── __tests__/                    # Home screen tests
+│   ├── components/
+│   │   ├── BooksList.tsx             # Search results list
+│   │   ├── SearchContainer.tsx       # Search input container
+│   │   └── index.ts
+│   └── HomeScreen.tsx                # Main search screen
 ├── styles/                            # Shared colors and typography
 └── types/                             # TypeScript type definitions
 ```

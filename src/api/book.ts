@@ -1,12 +1,11 @@
-import {useCallback} from 'react';
-import {useFetchDataApi} from '../hooks/apiFetchData';
-import {Book} from '../types';
+import { useCallback } from "react";
+import { useFetchDataApi } from "../hooks";
+import { Book } from "../types";
 
-const BASE_URL = 'https://openlibrary.org';
+const BASE_URL = "https://openlibrary.org";
 
 export const useGetBookDetails = () => {
-  const {data, loading, error, fetchData, reset} =
-    useFetchDataApi<Book>();
+  const { data, loading, error, fetchData, reset } = useFetchDataApi<Book>();
 
   const getBookDetails = useCallback(
     (key: string) => {
@@ -15,13 +14,13 @@ export const useGetBookDetails = () => {
         return;
       }
 
-      const normalizedKey = key.startsWith('/') ? key : `/${key}`;
+      const normalizedKey = key.startsWith("/") ? key : `/${key}`;
       fetchData(`${BASE_URL}${normalizedKey}.json`, {
-        headers: {Accept: 'application/json'},
+        headers: { Accept: "application/json" },
       });
     },
     [fetchData, reset],
   );
 
-  return {bookDetails: data, loading, error, getBookDetails, reset};
+  return { bookDetails: data, loading, error, getBookDetails, reset };
 };

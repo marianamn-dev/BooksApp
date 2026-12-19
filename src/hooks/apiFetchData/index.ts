@@ -1,1 +1,0 @@
-export {useFetchDataApi} from './useFetchDataApi';
