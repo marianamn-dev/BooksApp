@@ -1,0 +1,74 @@
+{
+  "buildFiles": [
+    "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/node_modules/@react-native-community/netinfo/android/build/generated/source/codegen/jni/CMakeLists.txt",
+    "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/node_modules/react-native-safe-area-context/android/src/main/jni/CMakeLists.txt",
+    "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/node_modules/react-native-screens/android/src/main/jni/CMakeLists.txt",
+    "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/mariyana.naidenova/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/android/app/.cxx/Debug/1o56b4n6/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/mariyana.naidenova/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/android/app/.cxx/Debug/1o56b4n6/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "x86",
+      "artifactName": "appmodules",
+      "output": "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/android/app/build/intermediates/cxx/Debug/1o56b4n6/obj/x86/libappmodules.so",
+      "runtimeFiles": [
+        "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/android/app/build/intermediates/cxx/Debug/1o56b4n6/obj/x86/libreact_codegen_safeareacontext.so",
+        "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/android/app/build/intermediates/cxx/Debug/1o56b4n6/obj/x86/libreact_codegen_rnscreens.so",
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/3c01aea05d2737e987399f1309ae090e/transformed/fbjni-0.7.0/prefab/modules/fbjni/libs/android.x86/libfbjni.so",
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/edeb5bd2d85492850af39f8fd5e68fb0/transformed/react-android-0.85.2-debug/prefab/modules/jsi/libs/android.x86/libjsi.so",
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/edeb5bd2d85492850af39f8fd5e68fb0/transformed/react-android-0.85.2-debug/prefab/modules/reactnative/libs/android.x86/libreactnative.so"
+      ]
+    },
+    "react_codegen_RNCNetInfoSpec::@c36c96bfd5b5770618a5": {
+      "toolchain": "toolchain",
+      "abi": "x86",
+      "artifactName": "react_codegen_RNCNetInfoSpec"
+    },
+    "react_codegen_rnscreens::@25bcbd507e98d3a854ad": {
+      "toolchain": "toolchain",
+      "abi": "x86",
+      "artifactName": "react_codegen_rnscreens",
+      "output": "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/android/app/build/intermediates/cxx/Debug/1o56b4n6/obj/x86/libreact_codegen_rnscreens.so",
+      "runtimeFiles": [
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/edeb5bd2d85492850af39f8fd5e68fb0/transformed/react-android-0.85.2-debug/prefab/modules/reactnative/libs/android.x86/libreactnative.so",
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/edeb5bd2d85492850af39f8fd5e68fb0/transformed/react-android-0.85.2-debug/prefab/modules/jsi/libs/android.x86/libjsi.so",
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/3c01aea05d2737e987399f1309ae090e/transformed/fbjni-0.7.0/prefab/modules/fbjni/libs/android.x86/libfbjni.so"
+      ]
+    },
+    "react_codegen_safeareacontext::@7984cd80db47aa7b952a": {
+      "toolchain": "toolchain",
+      "abi": "x86",
+      "artifactName": "react_codegen_safeareacontext",
+      "output": "/Users/mariyana.naidenova/Documents/trainings/BookSearchApp/android/app/build/intermediates/cxx/Debug/1o56b4n6/obj/x86/libreact_codegen_safeareacontext.so",
+      "runtimeFiles": [
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/3c01aea05d2737e987399f1309ae090e/transformed/fbjni-0.7.0/prefab/modules/fbjni/libs/android.x86/libfbjni.so",
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/edeb5bd2d85492850af39f8fd5e68fb0/transformed/react-android-0.85.2-debug/prefab/modules/jsi/libs/android.x86/libjsi.so",
+        "/Users/mariyana.naidenova/.gradle/caches/9.3.1/transforms/edeb5bd2d85492850af39f8fd5e68fb0/transformed/react-android-0.85.2-debug/prefab/modules/reactnative/libs/android.x86/libreactnative.so"
+      ]
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/Users/mariyana.naidenova/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/Users/mariyana.naidenova/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}

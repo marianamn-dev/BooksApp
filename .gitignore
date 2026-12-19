@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+
+# React Native / Metro
+.metro-health-check*
+.cache/
+.expo/
+.expo-shared/
+*.tsbuildinfo
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+ios/.xcode.env.local
+android/local.properties
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+
+# macOS
+.DS_Store
+
+# Android
+android/.gradle/
+android/app/build/
+android/build/
+android/.cxx/
+android/.idea/
+*.apk
+*.ap_
+*.aab
+*.keystore
+!debug.keystore
+
+# iOS
+ios/Pods/
+ios/build/
+ios/DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ruby / CocoaPods
+vendor/bundle/
+vendor/cache/
+.bundle/

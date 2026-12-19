@@ -1,0 +1,95 @@
+# Book Search App
+
+## Overview
+
+Book Search App is a React Native mobile application that enables users to search for books and view detailed book information. The application integrates with the [Open Library API](https://openlibrary.org/dev/docs/api/books) to provide comprehensive search functionality.
+
+## Technical Stack
+
+- **Framework:** React Native 0.89.1 (bootstrapped with [`@react-native-community/cli`](https://github.com/react-native-community/cli))
+- **React:** 19.3.0
+- **Language:** TypeScript
+- **Testing:** Jest
+- **Networking:** Fetch API
+- **Data Source:** [Open Library API](https://openlibrary.org/dev/docs/api/books)
+- **iOS Native Dependencies:** Swift Package Manager
+
+## Features
+
+- Search results sorted by title
+- Paginated responses (50 results per request)
+- Book detail view
+
+## Prerequisites
+
+- Node.js >= 22.13.0
+- npm
+- Android Studio and Android SDK
+- Xcode and iOS Simulator (iOS only)
+
+## Installation
+
+Install the JavaScript dependencies from the lockfile:
+
+```sh
+npm ci
+```
+
+## Folder Structure
+
+```
+src/
+├── App.tsx                           # Application entry point
+├── api/
+│ ├── apiCalls/                       # API endpoint definitions
+│ └── apiFetchData/                   # Data fetching hooks
+├── components/                       # Shared UI components
+├── enums/                            # Enum definitions
+├── navigation/
+│ └── RootNavigator.tsx               # Navigation stack configuration
+├── screens/
+│ ├── book-details/
+│ │ ├── BookDetailsScreen.tsx          # Book details view
+│ │ └── __tests__/                     # Book details tests
+│ │ └── BookDetailsScreen.test.tsx
+│ └── home/
+│ ├── HomeScreen.tsx                   # Main search screen
+│ ├── __tests__/                       # Home screen tests
+│ │ └── HomeScreen.test.tsx
+│ └── components/
+│ ├── BooksList.tsx                    # Search results list
+│ ├── SearchContainer.tsx              # Search input container
+│ └── index.ts
+├── styles/                            # Shared colors and typography
+└── types/                             # TypeScript type definitions
+```
+
+## Getting Started
+
+### Starting the Metro Bundler
+
+```sh
+npm start
+```
+
+### Running on Android
+
+```sh
+npm run android
+```
+
+### Running on iOS
+
+iOS native dependencies use Swift Package Manager. Launch the application from the project root:
+
+```sh
+npm run ios
+```
+
+## Running Tests
+
+```sh
+npm run test
+```
+
+## Demo
