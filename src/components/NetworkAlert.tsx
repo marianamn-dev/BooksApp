@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Modal, StyleSheet, Text, View } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import { colors } from '../styles';
@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
 export const NetworkAlert = (): React.JSX.Element => {
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState('');
+  const dismissedRef = useRef(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -63,15 +64,25 @@ export const NetworkAlert = (): React.JSX.Element => {
         return;
       }
 
-      if (state.isConnected === false) {
+      const isUnhealthy =
+        state.isConnected === false || state.isInternetReachable === false;
+
+      if (isUnhealthy) {
+        if (dismissedRef.current) {
+          return;
+        }
+
+        if (state.isConnected === false) {
         setMessage('Please check your internet connection and try again.');
         setVisible(true);
-      } else if (state.isInternetReachable === false) {
-        setMessage(
-          'Your internet connection appears to be slow or unstable. Some features may not work properly.',
-        );
-        setVisible(true);
+        } else {
+          setMessage(
+            'Your internet connection appears to be slow or unstable. Some features may not work properly.',
+          );
+          setVisible(true);
+        }
       } else if (state.isConnected === true) {
+        dismissedRef.current = false;
         setMessage('');
         setVisible(false);
       }
@@ -108,7 +119,12 @@ export const NetworkAlert = (): React.JSX.Element => {
           <Text style={styles.title}>Internet Connection Issues</Text>
           <Text style={styles.message}>{message}</Text>
 
-          <Button style={styles.closeButton} onPress={() => setVisible(false)}>
+          <Button
+            style={styles.closeButton}
+            onPress={() => {
+              dismissedRef.current = true;
+              setVisible(false);
+            }}>
             <Text style={styles.closeButtonText}>Close</Text>
           </Button>
         </View>

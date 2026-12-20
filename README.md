@@ -100,3 +100,32 @@ npm run test
 ```
 
 ## Demo
+
+### iOS
+
+<details>
+<summary>Show iOS demo</summary>
+
+![iOS demo](./resources/ios.gif)
+
+</details>
+
+### Android
+
+<details>
+<summary>Show Android demo</summary>
+
+![Android demo](./resources/android.gif)
+
+</details>
+
+## TODO and Potential Improvements
+
+- Add persistence with `@react-native-async-storage/async-storage`.
+  - Cache search responses by query and page.
+  - Cache book-detail responses by book key.
+  - Display cached results when the device is offline.
+  - Add cache expiration and invalidation rules.
+- Add request timeouts and explicit retry behavior for slow or unavailable network connections.
+- Render additional book-detail fields returned by the Books API.
+- Add pagination and API-hook tests for cached and offline states.

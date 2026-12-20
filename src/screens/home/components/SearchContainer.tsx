@@ -1,5 +1,5 @@
 import React, {useCallback, useState} from 'react';
-import {StyleSheet, Text, TextInput, View} from 'react-native';
+import {Keyboard, StyleSheet, Text, TextInput, View} from 'react-native';
 import {Button} from '../../../components';
 import {colors, typography} from '../../../styles';
 
@@ -51,6 +51,7 @@ export const SearchContainer = ({
   const [query, setQuery] = useState('');
 
   const handleSearch = useCallback(() => {
+    Keyboard.dismiss();
     onSearch(query);
   }, [onSearch, query]);
 
