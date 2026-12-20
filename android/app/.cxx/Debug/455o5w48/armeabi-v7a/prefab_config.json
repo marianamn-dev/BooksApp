@@ -1,9 +1,0 @@
-{
-  "enabled": true,
-  "prefabPath": "/Users/mariyana.naidenova/.gradle/caches/modules-2/files-2.1/com.google.prefab/cli/2.1.0/aa32fec809c44fa531f01dcfb739b5b3304d3050/cli-2.1.0-all.jar",
-  "packages": [
-    "/Users/mariyana.naidenova/.gradle/caches/9.4.1/transforms/63c33e2e40fd4e3eb411bcb18390d155/transformed/react-android-0.89.1-debug/prefab",
-    "/Users/mariyana.naidenova/.gradle/caches/9.4.1/transforms/0d37482c98ed7cd8595dd12f961b0b05/transformed/fbjni-0.8.1/prefab",
-    "/Users/mariyana.naidenova/.gradle/caches/9.4.1/transforms/71f8248359a7fefbfa863d9860ad021e/transformed/hermes-android-260318099.0.9-debug/prefab"
-  ]
-}
