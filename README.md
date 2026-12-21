@@ -121,7 +121,7 @@ npm run test
 
 ## TODO and Potential Improvements
 
-- Add persistence with `@react-native-async-storage/async-storage`.
+- Add persistence/cache.
   - Cache search responses by query and page.
   - Cache book-detail responses by book key.
   - Display cached results when the device is offline.
